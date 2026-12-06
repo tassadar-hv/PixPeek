@@ -1,0 +1,100 @@
+PixPeek — Third-Party Software Notices & Licenses
+=================================================
+
+PixPeek itself (all source files in src/, include/, assets/, cmake/, and tests/)
+is licensed under the MIT License (see LICENSE).
+
+===============================================================================
+LGPL COMPLIANCE & REPLACING PLUGINS (libheif, libde265, LibRaw)
+===============================================================================
+
+Extended format decoders (HEIC/HEIF, AVIF, Camera RAW, SVG, JPEG 2000, JPEG-LS,
+JPEG XL, PDF, ECW) are compiled as independent dynamically loaded DLL plugins
+using the stable C ABI defined in include/PixPeekPlugin.h.
+
+In single-EXE builds, these plugin DLLs are stored as compressed resources and
+extracted on demand to %LOCALAPPDATA%\PixPeek\plugins_cache\ when first used,
+then loaded via LoadLibraryExW(..., LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR |
+LOAD_LIBRARY_SEARCH_SYSTEM32) and unloaded on window close.
+
+IMPORTANT (LGPL Plugin Substitution):
+You can override or replace ANY plugin — including LGPL-licensed plugins
+pp_heif.dll (libheif + libde265) and pp_raw.dll (LibRaw) — with your own
+modified build at any time:
+  1. Create a folder named "plugins" next to PixPeek.exe.
+  2. Place your custom DLL (e.g. plugins\pp_heif.dll or plugins\pp_raw.dll)
+     and any companion DLLs (e.g. plugins\libde265.dll) inside that folder.
+  3. PixPeek ALWAYS checks <exe_dir>\plugins\<name>.dll FIRST before using
+     any embedded resource.
+
+You may also build PixPeek completely without plugins via:
+  cmake -DPIXPEEK_BUILD_PLUGINS=OFF ...
+
+===============================================================================
+CORE LIBRARIES (LINKED INTO PixPeek.exe)
+===============================================================================
+
+1. zlib (v1.3.1)
+   License: zlib License
+   Purpose: APNG/SVGZ decompression, embedded plugin decompression, PDF Flate
+   Source:  https://github.com/madler/zlib
+
+2. libwebp (v1.4.0)
+   License: BSD-3-Clause
+   Purpose: Static and animated WebP decoding and encoding
+   Source:  https://github.com/webmproject/libwebp
+
+===============================================================================
+OPTIONAL DYNAMIC PLUGINS (plugins\*.dll)
+===============================================================================
+
+3. pp_heif.dll — libheif (v1.19.5) + libde265 (v1.0.15)
+   Licenses: GNU LGPL v3.0 or later (LGPL-3.0-or-later)
+   Purpose:  HEIC / HEIF container and HEVC (H.265) decoding
+   Sources:  https://github.com/strukturag/libheif
+             https://github.com/strukturag/libde265
+
+4. pp_raw.dll — LibRaw (v0.21.3)
+   Licenses: GNU LGPL v2.1-only OR CDDL-1.0
+   Purpose:  Camera RAW decoding (CR2, CR3, NEF, ARW, DNG, ORF, RW2, RAF, etc.)
+   Source:   https://github.com/LibRaw/LibRaw
+
+5. pp_avif.dll — libavif (v1.2.1) + libaom (v3.12.0)
+   Licenses: BSD-2-Clause + Alliance for Open Media Patent License 1.0
+   Purpose:  AVIF image and AV1 decoding
+   Sources:  https://github.com/AOMediaCodec/libavif
+             https://aomedia.googlesource.com/aom
+
+6. pp_svg.dll — LunaSVG (v3.5.0) + PlutoVG (v1.3.3)
+   Licenses: MIT License
+   Purpose:  SVG / SVGZ vector rasterization
+   Sources:  https://github.com/sammycage/lunasvg
+             https://github.com/sammycage/plutovg
+
+7. pp_jp2.dll — OpenJPEG (v2.5.2)
+   License:  BSD-2-Clause
+   Purpose:  JPEG 2000 (JP2 / J2K / J2C) decoding and encoding
+   Source:   https://github.com/uclouvain/openjpeg
+
+8. pp_jls.dll — CharLS (v2.4.2)
+   License:  BSD-3-Clause
+   Purpose:  JPEG-LS (JLS) decoding and encoding
+   Source:   https://github.com/team-charls/charls
+
+9. pp_jxl.dll — libjxl (v0.11.1) + Highway + Brotli + skcms
+   Licenses: libjxl (BSD-3-Clause), Highway (Apache-2.0 / BSD-3-Clause),
+             Brotli (MIT), skcms (BSD-3-Clause)
+   Purpose:  JPEG XL (JXL) decoding and encoding
+   Sources:  https://github.com/libjxl/libjxl
+             https://github.com/google/highway
+             https://github.com/google/brotli
+             https://skia.googlesource.com/skcms
+
+10. pp_pdf.dll — Windows.Data.Pdf (Windows OS Built-in Component)
+    License: Microsoft Windows OS Component
+    Purpose: PDF page rasterization (loaded on demand)
+
+11. pp_ecw.dll — libecwj2 (3.3)
+    License: ECW JPEG 2000 SDK Free Use / Public Use License Agreement
+    Purpose: ECW decoding and encoding
+    Source:  https://github.com/sasgis/libecwj2
