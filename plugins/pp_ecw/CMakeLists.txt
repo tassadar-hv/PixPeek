@@ -1,0 +1,238 @@
+include(FetchContent)
+
+FetchContent_Declare(libecwj2
+    URL "https://github.com/sasgis/libecwj2/archive/refs/heads/master.tar.gz"
+)
+FetchContent_GetProperties(libecwj2)
+if(NOT libecwj2_POPULATED)
+    FetchContent_Populate(libecwj2)
+endif()
+
+set(_ECW_SRC_ROOT "${libecwj2_SOURCE_DIR}/Source")
+
+set(LIBECWJ2_SOURCES
+    "${_ECW_SRC_ROOT}/C/NCSEcw/lcms/src/cmscnvrt.c"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/lcms/src/cmserr.c"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/lcms/src/cmsgamma.c"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/lcms/src/cmsgmt.c"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/lcms/src/cmsintrp.c"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/lcms/src/cmsio1.c"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/lcms/src/cmslut.c"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/lcms/src/cmsmatsh.c"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/lcms/src/cmsmtrx.c"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/lcms/src/cmsnamed.c"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/lcms/src/cmspack.c"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/lcms/src/cmspcs.c"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/lcms/src/cmssamp.c"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/lcms/src/cmsvirt.c"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/lcms/src/cmswtpnt.c"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/lcms/src/cmsxform.c"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSEcw/NCSAffineTransform.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSEcw/NCSBlockFile.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSEcw/ncscbm.c"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSEcw/ncscbmidwt.c"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSEcw/ncscbmnet.c"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSEcw/ncscbmopen.c"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSEcw/ncscbmpurge.c"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSEcw/NCSEcw.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSEcw/NCSFile.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSEcw/NCSHuffmanCoder.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSEcw/NCSOutputFile.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSEcw/NCSRenderer.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSEcw/NCSWorldFile.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJP2.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJP2BitsPerComponentBox.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJP2Box.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJP2CaptureResolutionBox.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJP2ChannelDefinitionBox.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJP2ColorSpecificationBox.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJP2ComponentMappingBox.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJP2ContiguousCodestreamBox.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJP2DataEntryURLBox.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJP2DefaultDisplayResolutionBox.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJP2File.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJP2FileTypeBox.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJP2FileView.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJP2GMLGeoLocationBox.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJP2HeaderBox.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJP2ImageHeaderBox.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJP2IntellectualPropertyBox.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJP2PaletteBox.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJP2PCSBox.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJP2ResolutionBox.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJP2SignatureBox.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJP2SuperBox.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJP2UUIDBox.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJP2UUIDInfoBox.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJP2UUIDListBox.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJP2WorldBox.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJP2XMLBox.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJPC.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJPCBuffer.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJPCCOCMarker.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJPCCodeBlock.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJPCCodingStyleParameter.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJPCCODMarker.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJPCCOMMarker.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJPCComponent.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJPCComponentDepthType.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJPCCRGMarker.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJPCDCShiftNode.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJPCDump.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJPCEcwpIOStream.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJPCEOCMarker.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJPCEPHMarker.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJPCFileIOStream.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJPCICCNode.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJPCIOStream.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJPCMainHeader.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJPCMarker.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJPCMCTNode.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJPCMemoryIOStream.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJPCMQCoder.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJPCNode.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJPCNodeTiler.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJPCPacket.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJPCPacketLengthType.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJPCPaletteNode.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJPCPLMMarker.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJPCPLTMarker.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJPCPOCMarker.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJPCPPMMarker.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJPCPPTMarker.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJPCPrecinct.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJPCProgression.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJPCProgressionOrderType.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJPCQCCMarker.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJPCQCDMarker.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJPCQuantizationParameter.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJPCResample.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJPCResolution.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJPCRGNMarker.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJPCSegment.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJPCSIZMarker.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJPCSOCMarker.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJPCSODMarker.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJPCSOPMarker.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJPCSOTMarker.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJPCSubBand.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJPCT1Coder.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJPCTagTree.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJPCTilePartHeader.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJPCTLMMarker.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/NCSJP2/NCSJPCYCbCrNode.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/shared_src/build_pyr.c"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/shared_src/collapse_pyr.c"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/shared_src/compress.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/shared_src/ecw_open.c"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/shared_src/ecw_read.c"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/shared_src/fileio_compress.c"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/shared_src/fileio_decompress.c"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/shared_src/pack.c"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/shared_src/qmf_util.c"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/shared_src/quantize.c"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/shared_src/unpack.c"
+    "${_ECW_SRC_ROOT}/C/NCSGDT2/NCSGDTEpsg.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSGDT2/NCSGDTEPSGKey.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSGDT2/NCSGDTLocation.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSnet/NCScnet2/cnet2util.c"
+    "${_ECW_SRC_ROOT}/C/NCSnet/NCScnet2/connect.c"
+    "${_ECW_SRC_ROOT}/C/NCSnet/NCScnet2/NCScnet.c"
+    "${_ECW_SRC_ROOT}/C/NCSnet/NCScnet2/NCSWinHttp.c"
+    "${_ECW_SRC_ROOT}/C/NCSnet/NCScnet2/packet.c"
+    "${_ECW_SRC_ROOT}/C/NCSUtil/CNCSBase64Coder.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSUtil/dynamiclib.c"
+    "${_ECW_SRC_ROOT}/C/NCSUtil/error.c"
+    "${_ECW_SRC_ROOT}/C/NCSUtil/exception_catch.c"
+    "${_ECW_SRC_ROOT}/C/NCSUtil/file.c"
+    "${_ECW_SRC_ROOT}/C/NCSUtil/log.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSUtil/main.c"
+    "${_ECW_SRC_ROOT}/C/NCSUtil/malloc.c"
+    "${_ECW_SRC_ROOT}/C/NCSUtil/mutex.c"
+    "${_ECW_SRC_ROOT}/C/NCSUtil/NCSBase64.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSUtil/NCSCoordinateConverter.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSUtil/NCSCoordinateSystem.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSUtil/NCSCoordinateTransform.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSUtil/NCSCrypto.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSUtil/NCSError.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSUtil/NCSEvent.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSUtil/NCSExtent.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSUtil/NCSExtents.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSUtil/NCSLog.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSUtil/NCSMutex.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSUtil/NCSObject.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSUtil/NCSObjectList.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSUtil/NCSPoint.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSUtil/NCSPrefs.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSUtil/NCSPrefsWin.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSUtil/NCSRasterCoordinateConverter.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSUtil/NCSScreenPoint.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSUtil/NCSServerState.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSUtil/NCSString.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSUtil/NCSThread.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSUtil/NCSWorldPoint.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSUtil/pool.c"
+    "${_ECW_SRC_ROOT}/C/NCSUtil/quadtree.cpp"
+    "${_ECW_SRC_ROOT}/C/NCSUtil/queue.c"
+    "${_ECW_SRC_ROOT}/C/NCSUtil/thread.c"
+    "${_ECW_SRC_ROOT}/C/NCSUtil/timer.c"
+    "${_ECW_SRC_ROOT}/C/NCSUtil/util.c"
+)
+
+add_library(pixpeek_libecwj2_static STATIC ${LIBECWJ2_SOURCES})
+target_include_directories(pixpeek_libecwj2_static PUBLIC
+    "${_ECW_SRC_ROOT}/include"
+    "${_ECW_SRC_ROOT}/C/NCSEcw/lcms/include"
+)
+target_compile_definitions(pixpeek_libecwj2_static PUBLIC
+    WIN32
+    WIN64
+    _WINDOWS
+    NCSECW_STATIC_LIBS
+    LIBECWJ2
+    _CRT_SECURE_NO_WARNINGS
+    _CRT_NONSTDC_NO_DEPRECATE
+    _WINSOCK_DEPRECATED_NO_WARNINGS
+)
+if(MSVC)
+    target_compile_options(pixpeek_libecwj2_static PRIVATE
+        /W0
+        /UNOMINMAX
+        /UWIN32_LEAN_AND_MEAN
+        $<$<COMPILE_LANGUAGE:CXX>:/Zc:strictStrings->
+        $<$<COMPILE_LANGUAGE:CXX>:/permissive>
+    )
+    set_target_properties(pixpeek_libecwj2_static PROPERTIES CXX_STANDARD 14)
+endif()
+
+add_library(pp_ecw SHARED pp_ecw.cpp)
+set_target_properties(pp_ecw PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY "${PIXPEEK_PLUGINS_OUT}"
+    LIBRARY_OUTPUT_DIRECTORY "${PIXPEEK_PLUGINS_OUT}"
+)
+target_include_directories(pp_ecw PRIVATE
+    "${CMAKE_SOURCE_DIR}/include"
+    "${_ECW_SRC_ROOT}/include"
+)
+target_compile_definitions(pp_ecw PRIVATE
+    PIXPEEK_PLUGIN_EXPORTS
+    WIN32
+    WIN64
+    NCSECW_STATIC_LIBS
+    LIBECWJ2
+)
+target_link_libraries(pp_ecw PRIVATE
+    pixpeek_libecwj2_static
+    imagehlp
+    version
+    crypt32
+    shlwapi
+    ws2_32
+    winmm
+    wsock32
+    ole32
+    oleaut32
+    advapi32
+    user32
+    gdi32
+)

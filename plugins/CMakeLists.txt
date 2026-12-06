@@ -1,0 +1,11 @@
+set(PIXPEEK_PLUGINS_OUT "${CMAKE_BINARY_DIR}/bin/plugins")
+
+add_subdirectory(pp_heif)
+add_subdirectory(pp_avif)
+add_subdirectory(pp_raw)
+add_subdirectory(pp_svg)
+add_subdirectory(pp_jp2)
+add_subdirectory(pp_jls)
+add_subdirectory(pp_jxl)
+add_subdirectory(pp_pdf)
+add_subdirectory(pp_ecw)
