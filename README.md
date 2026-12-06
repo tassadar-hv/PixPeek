@@ -1,4 +1,5 @@
-<img width="1919" height="1029" alt="image" src="https://github.com/user-attachments/assets/ab2ff308-8a13-488d-9a4a-63c95abbb2c5" />
+<img width="1919" height="1029" alt="image" src="https://github.com/user-attachments/assets/45f7d388-8bd7-42d8-8eae-91a70991fd57" />
+
 # PixPeek
 
 **PixPeek** is a lightweight, native **Windows x64** image viewer and editor written in **C++17 + Win32** (zero Electron, zero Chromium, zero GPU driver overhead).
